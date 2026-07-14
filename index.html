@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Catch the Box Game</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg,#74ebd5,#ACB6E5);
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        #gameArea {
+            width: 100vw;
+            height: 80vh;
+            position: relative;
+        }
+
+        #box {
+            width: 60px;
+            height: 60px;
+            background: crimson;
+            position: absolute;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #info {
+            font-size: 22px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            background: green;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🎮 Catch the Box</h1>
+
+<div id="info">
+    Score: <span id="score">0</span> |
+    Time: <span id="time">30</span>s
+</div>
+
+<button onclick="startGame()">Start Game</button>
+
+<div id="gameArea">
+    <div id="box"></div>
+</div>
+
+<script>
+let score = 0;
+let time = 30;
+let timer;
+let move;
+
+const box = document.getElementById("box");
+
+function randomMove() {
+    const game = document.getElementById("gameArea");
+
+    let x = Math.random() * (game.clientWidth - 70);
+    let y = Math.random() * (game.clientHeight - 70);
+
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+}
+
+box.onclick = function() {
+    score++;
+    document.getElementById("score").innerText = score;
+    randomMove();
+}
+
+function startGame() {
+
+    score = 0;
+    time = 30;
+
+    document.getElementById("score").innerText = score;
+    document.getElementById("time").innerText = time;
+
+    randomMove();
+
+    clearInterval(timer);
+    clearInterval(move);
+
+    move = setInterval(randomMove, 700);
+
+    timer = setInterval(function(){
+
+        time--;
+
+        document.getElementById("time").innerText = time;
+
+        if(time <= 0){
+
+            clearInterval(timer);
+            clearInterval(move);
+
+            alert("Game Over!\n\nYour Score: " + score);
+
+        }
+
+    },1000);
+
+}
+</script>
+
+</body>
+</html>
